@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>
         @if(auth()->check() && auth()->user()->role === 'admin')
             Dashboard Admin - Jelajah Jogja
@@ -12,6 +13,7 @@
     </title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -43,7 +45,7 @@
                 <!-- Brand -->
                 <div class="flex items-center justify-between lg:justify-start gap-3 pb-6 border-b border-teal-800/70">
 
-                    <a href="/" class="flex items-center gap-3">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
 
                         <div class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 font-extrabold text-lg">
                             J
@@ -66,7 +68,7 @@
                 <!-- Navigation Links -->
                 <nav class="mt-7 space-y-2 text-sm font-medium">
 
-                    <a href="{{ url('/dashboard') }}"
+                    <a href="{{ route('dashboard') }}"
                        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-teal-800/80 text-white shadow-sm">
 
                         <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,37 +90,6 @@
                         </svg>
 
                         <span>Kelola Wisata</span>
-                    </a>
-
-                    <div class="flex items-center justify-between px-4 py-3 rounded-xl text-teal-300/50 cursor-not-allowed">
-
-                        <div class="flex items-center gap-3">
-
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                            </svg>
-
-                            <span>Kelola Kategori</span>
-
-                        </div>
-
-                        <span class="text-[10px] uppercase tracking-wider bg-teal-900 px-2 py-0.5 rounded-full text-teal-300">
-                            Soon
-                        </span>
-
-                    </div>
-
-                    <a href="/"
-                       class="flex items-center gap-3 px-4 py-3 rounded-xl text-teal-100/80 hover:bg-teal-900 hover:text-white transition">
-
-                        <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-
-                        <span>Lihat Halaman Utama</span>
-
                     </a>
 
                 </nav>
@@ -191,7 +162,7 @@
                             <span class="font-semibold text-slate-700">
                                 {{ auth()->user()->name }}
                             </span>.
-                            Kelola data destinasi &amp; kategori Jelajah Jogja.
+                            Kelola data destinasi wisata Jelajah Jogja.
                         </p>
 
                     </div>
@@ -208,6 +179,7 @@
                 <!-- Stat Cards -->
                 <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
 
+                    <!-- Jumlah Wisata -->
                     <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
 
                         <div class="flex items-center justify-between">
@@ -249,6 +221,7 @@
 
                     </div>
 
+                    <!-- Jumlah Kategori -->
                     <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
 
                         <div class="flex items-center justify-between">
@@ -301,6 +274,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
+                        <!-- Kelola Wisata -->
                         <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
 
                             <div>
@@ -325,43 +299,6 @@
                                    class="inline-flex items-center justify-center bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
                                     Kelola Data Wisata
                                 </a>
-
-                            </div>
-
-                        </div>
-
-                        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-
-                            <div>
-
-                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold mb-4">
-                                    K
-                                </div>
-
-                                <div class="flex items-center gap-2">
-
-                                    <h3 class="text-lg font-bold text-slate-900">
-                                        Kelola Kategori
-                                    </h3>
-
-                                    <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-                                        Tahap Berikutnya
-                                    </span>
-
-                                </div>
-
-                                <p class="text-slate-500 text-sm mt-2 leading-relaxed">
-                                    Atur kategori wisata seperti wisata alam, sejarah, budaya, dan kuliner untuk mempermudah pencarian pengguna.
-                                </p>
-
-                            </div>
-
-                            <div class="mt-6">
-
-                                <button type="button" disabled
-                                    class="inline-flex items-center justify-center bg-slate-100 text-slate-400 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-not-allowed">
-                                    Segera Hadir
-                                </button>
 
                             </div>
 

@@ -99,7 +99,7 @@
                             <th class="px-6 py-4">No</th>
                             <th class="px-6 py-4">Nama Wisata</th>
                             <th class="px-6 py-4">Lokasi</th>
-                            <th class="px-6 py-4">Harga Tiket</th>
+                            <th class="px-6 py-4">Estimasi Biaya/Orang</th>
                             <th class="px-6 py-4">Kategori</th>
                             <th class="px-6 py-4">Aksi</th>
                         </tr>

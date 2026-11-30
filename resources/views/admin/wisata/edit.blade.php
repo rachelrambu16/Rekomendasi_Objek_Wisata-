@@ -122,24 +122,27 @@
                                   class="w-full border border-gray-300 rounded-xl px-4 py-3">{{ old('alamat', $wisata->alamat) }}</textarea>
                     </div>
 
-                    <!-- Harga -->
-                     <div>
+                    <!-- Estimasi Biaya -->
+                    <div>
                         <label class="block font-semibold text-gray-700 mb-2">
-                            Harga Tiket (Rp)
+                            Estimasi Biaya per Orang (Rp)
                         </label>
 
-                        <input type="text"
-                            name="harga_tiket"
-                            inputmode="numeric"
-                            value="{{ old('harga_tiket', number_format($wisata->harga_tiket, 0, ',', '.')) }}"
-                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                            placeholder="Contoh: 15000"
-                            required
-                            class="w-full border border-gray-300 rounded-xl px-4 py-3">
+                        <input type="number"
+                               name="harga_tiket"
+                               value="{{ old('harga_tiket', $wisata->harga_tiket) }}"
+                               min="0"
+                               placeholder="Contoh: 15000"
+                               required
+                               class="w-full border border-gray-300 rounded-xl px-4 py-3">
 
                         <p class="text-sm text-gray-500 mt-2">
-                            Masukkan angka tanpa titik, contoh: 15000.
+                            Masukkan perkiraan biaya per orang, termasuk tiket masuk atau biaya makan.
                         </p>
+
+                        @error('harga_tiket')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <!-- Suasana -->
