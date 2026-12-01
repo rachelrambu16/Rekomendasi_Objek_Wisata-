@@ -124,13 +124,13 @@
                 @foreach($wisatas as $wisata)
 
                     <article
-                        onclick="bukaDetail(this)"
-                        onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault(); bukaDetail(this);}"
-                        tabindex="0"
-                        role="button"
-                        aria-label="Lihat detail {{ $wisata->nama_wisata }}"
-                        class="group bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500">
-
+    data-wisata-id="{{ $wisata->id }}"
+    onclick="bukaDetail(this)"
+    onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault(); bukaDetail(this);}"
+    tabindex="0"
+    role="button"
+    aria-label="Lihat detail {{ $wisata->nama_wisata }}"
+    class="group bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500">
                         <!-- Gambar -->
                         <div class="relative h-52 bg-gray-100 overflow-hidden shrink-0">
                             @if($wisata->gambar)
@@ -206,7 +206,7 @@
                             </div>
 
                             <p class="text-xs text-teal-700 font-semibold mt-4">
-                                Klik untuk melihat detail →
+                                Klik untuk melihat detail
                             </p>
                         </div>
 
@@ -363,7 +363,6 @@
             <a href="{{ route('preferensi.create') }}"
                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-teal-50 text-teal-700 font-bold px-6 py-3.5 rounded-xl transition whitespace-nowrap shrink-0">
                 <span>Temukan Rekomendasi</span>
-                <span>→</span>
             </a>
         </div>
     </section>
@@ -387,46 +386,73 @@
 
     <!-- JavaScript Modal -->
     <script>
-        function bukaDetail(kartu) {
-            const dataDetail = kartu.querySelector('.detail-data');
-            const modal = document.getElementById('modalDetail');
-            const isiDetail = document.getElementById('isiDetail');
+        
+function bukaDetail(kartu) {
+    const dataDetail = kartu.querySelector('.detail-data');
+    const modal = document.getElementById('modalDetail');
+    const isiDetail = document.getElementById('isiDetail');
 
-            if (!dataDetail || !modal || !isiDetail) {
-                return;
-            }
+    if (!dataDetail || !modal || !isiDetail) {
+        return;
+    }
 
-            isiDetail.innerHTML = dataDetail.innerHTML;
+    isiDetail.innerHTML = dataDetail.innerHTML;
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
 
-            document.body.classList.add('modal-active');
+    document.body.classList.add('modal-active');
+}
+
+function tutupDetail(event) {
+    if (event && event.target !== document.getElementById('modalDetail')) {
+        return;
+    }
+
+    const modal = document.getElementById('modalDetail');
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+
+    document.body.classList.remove('modal-active');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Membaca ID wisata dari URL
+    const parameterURL = new URLSearchParams(window.location.search);
+    const idWisata = parameterURL.get('detail');
+
+    // Jika URL memiliki ID wisata
+    if (idWisata) {
+
+        // Mencari kartu wisata berdasarkan ID
+        const kartuWisata = document.querySelector(
+            '[data-wisata-id="' + idWisata + '"]'
+        );
+
+        // Membuka modal detail wisata yang dipilih
+        if (kartuWisata) {
+            bukaDetail(kartuWisata);
         }
+    }
 
-        function tutupDetail(event) {
-            if (event && event.target !== document.getElementById('modalDetail')) {
-                return;
-            }
+});
 
-            const modal = document.getElementById('modalDetail');
+// Menutup modal menggunakan tombol Escape
+document.addEventListener('keydown', function(event) {
 
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+    if (event.key === 'Escape') {
 
-            document.body.classList.remove('modal-active');
-        }
+        const modal = document.getElementById('modalDetail');
 
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                const modal = document.getElementById('modalDetail');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
 
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+        document.body.classList.remove('modal-active');
+    }
 
-                document.body.classList.remove('modal-active');
-            }
-        });
+});
     </script>
 
 </body>

@@ -122,28 +122,35 @@
                                   class="w-full border border-gray-300 rounded-xl px-4 py-3">{{ old('alamat', $wisata->alamat) }}</textarea>
                     </div>
 
-                    <!-- Estimasi Biaya -->
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-2">
-                            Estimasi Biaya per Orang (Rp)
-                        </label>
+                  
+                    
+<!-- Estimasi Biaya -->
+<div>
+    <label class="block font-semibold text-gray-700 mb-2">
+        Estimasi Biaya per Orang (Rp)
+    </label>
 
-                        <input type="number"
-                               name="harga_tiket"
-                               value="{{ old('harga_tiket', $wisata->harga_tiket) }}"
-                               min="0"
-                               placeholder="Contoh: 15000"
-                               required
-                               class="w-full border border-gray-300 rounded-xl px-4 py-3">
+    @php
+    $hargaForm = old('harga_tiket', $wisata->harga_tiket);
+@endphp
 
-                        <p class="text-sm text-gray-500 mt-2">
-                            Masukkan perkiraan biaya per orang, termasuk tiket masuk atau biaya makan.
-                        </p>
+<input type="text"
+    id="harga_tiket"
+    name="harga_tiket"
+    value="{{ $hargaForm !== null && $hargaForm !== '' ? number_format((float) $hargaForm, 0, ',', '.') : '' }}"
+    inputmode="numeric"
+    placeholder="Contoh: 50.000"
+    required
+    class="w-full border border-gray-300 rounded-xl px-4 py-3">
 
-                        @error('harga_tiket')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
+    <p class="text-sm text-gray-500 mt-2">
+        Masukkan perkiraan biaya per orang, termasuk tiket masuk atau biaya makan.
+    </p>
+
+    @error('harga_tiket')
+        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
                     <!-- Suasana -->
                     <div>
@@ -263,6 +270,26 @@
             </form>
         </div>
     </main>
+
+<script>
+    const hargaTiket = document.getElementById('harga_tiket');
+
+    // Memberikan tanda pemisah ribuan saat mengetik
+    hargaTiket.addEventListener('input', function () {
+        let angka = this.value.replace(/\D/g, '');
+
+        if (angka !== '') {
+            this.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        } else {
+            this.value = '';
+        }
+    });
+
+    // Menghapus titik sebelum data dikirim ke controller
+    hargaTiket.form.addEventListener('submit', function () {
+        hargaTiket.value = hargaTiket.value.replace(/\./g, '');
+    });
+</script>
 
 </body>
 </html>

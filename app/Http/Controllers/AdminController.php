@@ -170,4 +170,13 @@ class AdminController extends Controller
         return redirect()->route('admin.wisata.index')
             ->with('success', 'Data wisata berhasil dihapus!');
     }
+
+    public function lihatWisata($id)
+{
+    abort_unless(auth()->user()->role === 'admin', 403);
+
+    $wisata = Wisata::with('kategoris')->findOrFail($id);
+
+    return view('admin.wisata.lihatWisata', compact('wisata'));
+}
 }

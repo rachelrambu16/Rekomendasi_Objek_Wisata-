@@ -81,3 +81,6 @@ Route::put('/admin/wisata/{id}', [AdminController::class, 'updateWisata'])
 Route::delete('/admin/wisata/{id}', [AdminController::class, 'hapusWisata'])
     ->middleware('auth')
     ->name('admin.wisata.destroy');
+
+Route::get('/admin/wisata/{id}/lihat', [AdminController::class, 'lihatWisata'])
+    ->name('admin.wisata.lihat');

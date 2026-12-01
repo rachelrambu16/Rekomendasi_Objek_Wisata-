@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -213,8 +214,9 @@
                                 Destinasi terdaftar di Yogyakarta
                             </span>
 
-                            <a href="{{ route('admin.wisata.index') }}" class="font-semibold text-teal-700 hover:underline">
-                                Lihat detail &rarr;
+                            <a href="{{ route('admin.wisata.index') }}"
+                               class="font-semibold text-teal-700 hover:underline">
+                                Lihat detail 
                             </a>
 
                         </div>
@@ -265,48 +267,7 @@
 
                 </section>
 
-                <!-- Management Cards -->
-                <section class="mt-8">
-
-                    <h2 class="text-lg font-bold text-slate-800 mb-4">
-                        Pengelolaan Data
-                    </h2>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                        <!-- Kelola Wisata -->
-                        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-
-                            <div>
-
-                                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold mb-4">
-                                    W
-                                </div>
-
-                                <h3 class="text-lg font-bold text-slate-900">
-                                    Kelola Wisata
-                                </h3>
-
-                                <p class="text-slate-500 text-sm mt-2 leading-relaxed">
-                                    Tambah, perbarui informasi, foto, lokasi, maupun hapus data tempat wisata di wilayah Daerah Istimewa Yogyakarta.
-                                </p>
-
-                            </div>
-
-                            <div class="mt-6">
-
-                                <a href="{{ route('admin.wisata.index') }}"
-                                   class="inline-flex items-center justify-center bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
-                                    Kelola Data Wisata
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
+                <!-- Bagian Pengelolaan Data dan kartu Kelola Wisata dihapus -->
 
             </main>
 
@@ -417,11 +378,6 @@
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
 
                 <div>
-
-                    <span class="text-xs font-bold uppercase tracking-widest text-teal-700">
-                        Knowledge-Based Filtering
-                    </span>
-
                     <h2 class="text-2xl font-extrabold text-slate-900 mt-2">
                         Rekomendasi Wisata Untukmu
                     </h2>
@@ -442,99 +398,123 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    @foreach($wisatas as $wisata)
+                    
+@foreach($wisatas as $wisata)
 
-                        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition">
+    <!-- Kartu Rekomendasi Wisata -->
+    <a href="{{ url('/jelajah-wisata') . '?detail=' . $wisata->id }}"
+       class="block bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:border-teal-300 transition duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-600">
 
-                            <!-- Gambar Wisata -->
-                            <div class="h-52 bg-slate-100 overflow-hidden">
+        <!-- Gambar Wisata -->
+        <div class="h-52 bg-slate-100 overflow-hidden">
 
-                                @if($wisata->gambar)
+            @if($wisata->gambar)
 
-                                    <img
-                                        src="{{ asset('storage/' . $wisata->gambar) }}"
-                                        alt="{{ $wisata->nama_wisata }}"
-                                        class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                <img
+                    src="{{ asset('storage/' . $wisata->gambar) }}"
+                    alt="{{ $wisata->nama_wisata }}"
+                    class="w-full h-full object-cover hover:scale-105 transition duration-300">
 
-                                @else
+            @else
 
-                                    <div class="w-full h-full flex items-center justify-center text-slate-400">
-                                        Gambar belum tersedia
-                                    </div>
+                <div class="w-full h-full flex items-center justify-center text-slate-400">
+                    Gambar belum tersedia
+                </div>
 
-                                @endif
+            @endif
 
-                            </div>
+        </div>
 
-                            <!-- Informasi Wisata -->
-                            <div class="p-5">
+        <!-- Informasi Wisata -->
+        <div class="p-5">
 
-                                <!-- Kategori -->
-                                <div class="flex flex-wrap gap-2 mb-3">
+            <!-- Kategori -->
+            <div class="flex flex-wrap gap-2 mb-3">
 
-                                    @foreach($wisata->kategoris as $kategori)
+                @forelse($wisata->kategoris as $kategori)
 
-                                        <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full">
-                                            {{ $kategori->nama_kategori }}
-                                        </span>
+                    <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full">
+                        {{ $kategori->nama_kategori }}
+                    </span>
 
-                                    @endforeach
+                @empty
 
-                                </div>
+                    <span class="text-xs text-slate-400">
+                        Belum ada kategori
+                    </span>
 
-                                <!-- Nama Wisata -->
-                                <h3 class="text-lg font-bold text-slate-900">
-                                    {{ $wisata->nama_wisata }}
-                                </h3>
+                @endforelse
 
-                                <!-- Lokasi -->
-                                <p class="text-sm text-slate-500 mt-2">
-                                    <span class="font-medium">Lokasi:</span>
-                                    {{ $wisata->lokasi }}
-                                </p>
+            </div>
 
-                                <!-- Suasana -->
-                                <p class="text-sm text-slate-500 mt-1">
-                                    <span class="font-medium">Suasana:</span>
-                                    {{ is_array($wisata->suasana) ? implode(', ', $wisata->suasana) : $wisata->suasana }}
-                                </p>
+            <!-- Nama Wisata -->
+            <h3 class="text-lg font-bold text-slate-900">
+                {{ $wisata->nama_wisata }}
+            </h3>
 
-                                <!-- Harga -->
-                                <div class="border-t border-slate-100 mt-4 pt-4 flex items-center justify-between gap-2">
+            <!-- Lokasi -->
+            <p class="text-sm text-slate-500 mt-2">
+                <span class="font-medium">Lokasi:</span>
+                {{ $wisata->lokasi }}
+            </p>
 
-                                    <div>
+            <!-- Suasana -->
+            <p class="text-sm text-slate-500 mt-1">
+                <span class="font-medium">Suasana:</span>
 
-                                        <p class="text-xs text-slate-400">
-                                            Harga tiket
-                                        </p>
+                @if(is_array($wisata->suasana))
+                    {{ implode(', ', $wisata->suasana) }}
+                @else
+                    {{ $wisata->suasana ?? 'Belum ada informasi suasana' }}
+                @endif
+            </p>
 
-                                        <p class="text-base font-extrabold text-teal-700">
+            <!-- Harga Tiket -->
+            <div class="border-t border-slate-100 mt-4 pt-4 flex items-center justify-between gap-2">
 
-                                            @if((float) $wisata->harga_tiket <= 0)
+                <div>
 
-                                                Gratis
+                    <p class="text-xs text-slate-400">
+                        Harga tiket
+                    </p>
 
-                                            @else
+                    <p class="text-base font-extrabold text-teal-700">
 
-                                                Rp{{ number_format((float) $wisata->harga_tiket, 0, ',', '.') }}
+                        @if((float) $wisata->harga_tiket <= 0)
 
-                                            @endif
+                            Gratis
 
-                                        </p>
+                        @else
 
-                                    </div>
+                            Rp{{ number_format((float) $wisata->harga_tiket, 0, ',', '.') }}
 
-                                    <span class="text-xs font-semibold bg-green-50 text-green-700 px-3 py-2 rounded-lg">
-                                        Sesuai Preferensi
-                                    </span>
+                        @endif
 
-                                </div>
+                    </p>
 
-                            </div>
+                </div>
 
-                        </article>
+                <span class="text-xs font-semibold bg-green-50 text-green-700 px-3 py-2 rounded-lg">
+                    Sesuai Preferensi
+                </span>
 
-                    @endforeach
+            </div>
+
+            <!-- Petunjuk Klik -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+
+                <span class="text-sm font-semibold text-teal-700">
+                    Lihat Detail Wisata
+                </span>
+
+            </div>
+
+        </div>
+
+    </a>
+
+@endforeach
+
 
                 </div>
 

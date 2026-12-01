@@ -100,27 +100,31 @@
             </div>
 
             <!-- Estimasi Biaya -->
-            <div class="mb-4">
-                <label class="block font-semibold text-gray-700 mb-2">
-                    Estimasi Biaya per Orang (Rp)
-                </label>
+            
+<!-- Estimasi Biaya -->
+<div class="mb-4">
+    <label class="block font-semibold text-gray-700 mb-2">
+        Estimasi Biaya per Orang (Rp)
+    </label>
 
-                <input type="number"
-                    name="harga_tiket"
-                    value="{{ old('harga_tiket') }}"
-                    min="0"
-                    placeholder="Contoh: 15000"
-                    required
-                    class="w-full border border-gray-300 rounded-xl px-4 py-3">
+    <input type="text"
+        id="harga_tiket"
+        name="harga_tiket"
+        value="{{ old('harga_tiket') ? number_format((float) old('harga_tiket'), 0, ',', '.') : '' }}"
+        inputmode="numeric"
+        placeholder="Contoh: 15.000"
+        required
+        class="w-full border border-gray-300 rounded-xl px-4 py-3">
 
-                <p class="text-sm text-gray-500 mt-2">
-                    Masukkan perkiraan biaya per orang, termasuk tiket masuk atau biaya makan.
-                </p>
+    <p class="text-sm text-gray-500 mt-2">
+        Masukkan perkiraan biaya per orang, termasuk tiket masuk atau biaya makan.
+    </p>
 
-                @error('harga_tiket')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+    @error('harga_tiket')
+        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
+
 
             <!-- Suasana Wisata -->
             <div class="mb-4">
@@ -227,6 +231,28 @@
         </form>
 
     </div>
+
+<script>
+    const hargaTiket = document.getElementById('harga_tiket');
+
+    // Menambahkan pemisah titik saat mengetik
+    hargaTiket.addEventListener('input', function () {
+        let angka = this.value.replace(/\D/g, '');
+
+        if (angka !== '') {
+            this.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        } else {
+            this.value = '';
+        }
+    });
+
+    // Menghapus titik sebelum data dikirim ke Laravel
+    hargaTiket.form.addEventListener('submit', function () {
+        hargaTiket.value = hargaTiket.value.replace(/\./g, '');
+    });
+</script>
+</body>
+</html>
 
 </body>
 </html>

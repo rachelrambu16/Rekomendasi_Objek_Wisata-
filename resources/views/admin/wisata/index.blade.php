@@ -50,7 +50,7 @@
 
             <div>
                 <p class="text-sm font-bold uppercase tracking-widest text-teal-600">
-                    Admin Panel
+                   Hallo Admin !
                 </p>
 
                 <h1 class="text-3xl font-extrabold text-gray-800 mt-2">
@@ -58,7 +58,7 @@
                 </h1>
 
                 <p class="text-gray-500 mt-2">
-                    Tambah, lihat, ubah, dan hapus data destinasi wisata.
+                    Tambah, lihat, edit dan hapus data destinasi wisata.
                 </p>
             </div>
 
@@ -86,9 +86,6 @@
                     Daftar Destinasi Wisata
                 </h2>
 
-                <p class="text-sm text-gray-500 mt-1">
-                    Data wisata yang tersimpan dalam database.
-                </p>
             </div>
 
             <div class="overflow-x-auto">
@@ -141,6 +138,12 @@
 
                                 <td class="px-6 py-4">
     <div class="flex items-center gap-2">
+
+    <!-- Tombol Lihat -->
+<a href="{{ route('admin.wisata.lihat', $wisata->id) }}"
+   class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg font-semibold">
+    Lihat
+</a>
 
         <!-- Tombol Edit -->
         <a href="{{ route('admin.wisata.edit', $wisata->id) }}"

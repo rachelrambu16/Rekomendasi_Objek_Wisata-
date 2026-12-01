@@ -105,134 +105,195 @@
         </div>
 
 
-        <!-- Daftar Riwayat -->
-        <div class="space-y-8">
-            @forelse ($histories as $history)
+        
+<!-- Daftar Riwayat -->
+<div class="space-y-8">
 
-                <section class="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-6 sm:p-8">
+    @forelse ($histories as $history)
 
-                    <!-- Header Kartu Riwayat -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-gray-100">
-                        <div class="flex items-center gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 border border-teal-100 text-sm font-extrabold flex items-center justify-center shrink-0">
-                                #{{ $loop->iteration }}
-                            </span>
-                            <div>
-                                <h2 class="text-lg font-extrabold text-gray-900">
-                                    Pencarian Rekomendasi #{{ $loop->iteration }}
-                                </h2>
-                                <p class="text-xs font-medium text-gray-500 mt-0.5 flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>{{ $history->created_at->format('d M Y, H:i') }}</span>
-                                </p>
-                            </div>
-                        </div>
+        <section class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-6 sm:p-8">
 
-                        <span class="inline-flex items-center bg-teal-50 text-teal-700 border border-teal-100 px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-auto">
-                            {{ $history->jumlah_hasil }} Wisata Ditemukan
-                        </span>
+            <!-- Header Kartu Riwayat -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-gray-100">
+
+                <div class="flex items-center gap-3.5">
+
+                    <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 border border-teal-100 text-sm font-extrabold flex items-center justify-center shrink-0">
+                        #{{ $loop->iteration }}
+                    </span>
+
+                    <div>
+                        <h2 class="text-lg font-extrabold text-gray-900">
+                            Pencarian Rekomendasi #{{ $loop->iteration }}
+                        </h2>
+
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">
+                            {{ $history->created_at->format('d M Y, H:i') }}
+                        </p>
                     </div>
 
-                    <!-- Hasil Wisata -->
-                    @if ($history->wisatas->isNotEmpty())
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                            @foreach ($history->wisatas as $wisata)
-
-                                <article class="group bg-white rounded-xl border border-gray-200/80 hover:border-teal-600/40 hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col h-full">
-
-                                    <!-- Gambar -->
-                                    <div class="relative h-44 bg-gray-100 overflow-hidden shrink-0">
-                                        @if ($wisata->gambar)
-                                            <img
-                                                src="{{ asset('storage/' . $wisata->gambar) }}"
-                                                alt="{{ $wisata->nama_wisata }}"
-                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                        @else
-                                            <div class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
-                                                <svg class="w-9 h-9 text-gray-300 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                                </svg>
-                                                <span class="text-xs font-medium">Tidak ada gambar</span>
-                                            </div>
-                                        @endif
-                                    </div>
-
-                                    <!-- Informasi -->
-                                    <div class="p-5 flex flex-col flex-grow">
-                                        <h3 class="text-base font-extrabold text-gray-900 group-hover:text-teal-700 transition-colors leading-snug mb-1.5">
-                                            {{ $wisata->nama_wisata }}
-                                        </h3>
-
-                                        <p class="text-xs font-medium text-gray-500 mb-4 flex items-start gap-1.5">
-                                            <svg class="w-3.5 h-3.5 text-teal-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                            </svg>
-                                            <span class="line-clamp-1">{{ $wisata->lokasi ?? 'Lokasi belum tersedia' }}</span>
-                                        </p>
-
-                                        <div class="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between">
-                                            <span class="text-xs text-gray-400">Harga Tiket</span>
-                                            <span class="text-sm font-extrabold text-teal-700">
-                                                @if ($wisata->harga_tiket == 0)
-                                                    Gratis
-                                                @else
-                                                    Rp{{ number_format($wisata->harga_tiket, 0, ',', '.') }}
-                                                @endif
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                </article>
-
-                            @endforeach
-
-                        </div>
-
-                    @else
-
-                        <div class="bg-gray-50 border border-gray-200/70 rounded-xl py-8 px-4 text-center">
-                            <p class="text-gray-500 text-sm">
-                                Tidak ada tempat wisata yang cocok dengan preferensi pada pencarian ini.
-                            </p>
-                        </div>
-
-                    @endif
-
-                </section>
-
-            @empty
-
-                <!-- Empty State -->
-                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 px-6 text-center max-w-xl mx-auto">
-                    <div class="w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
-
-                    <h2 class="text-xl font-extrabold text-gray-900 mb-2">
-                        Belum Ada Riwayat Rekomendasi
-                    </h2>
-
-                    <p class="text-sm text-gray-500 max-w-md mx-auto leading-relaxed mb-6">
-                        Kamu belum pernah melakukan pencarian rekomendasi wisata.
-                        Mulai tentukan preferensimu untuk menemukan destinasi terbaik.
-                    </p>
-
-                    <a href="{{ route('preferensi.create') }}"
-                       class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold px-6 py-3 rounded-xl transition">
-                        <span>Mulai Cari Rekomendasi</span>
-                        <span>→</span>
-                    </a>
                 </div>
 
-            @endforelse
+                <span class="inline-flex items-center bg-teal-50 text-teal-700 border border-teal-100 px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-auto">
+                    {{ $history->jumlah_hasil }} Wisata Ditemukan
+                </span>
+
+            </div>
+
+            <!-- Hasil Wisata -->
+            @if ($history->wisatas->isNotEmpty())
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    @foreach ($history->wisatas as $wisata)
+
+                        <!-- Kartu wisata menuju Jelajah Wisata -->
+                        <a href="{{ route('wisata.index', ['detail' => $wisata->id]) }}"
+                           class="group block bg-white rounded-xl border border-gray-200/80 hover:border-teal-600/40 hover:shadow-md transition-all duration-300 overflow-hidden h-full">
+
+                            <!-- Gambar -->
+                            <div class="relative h-44 bg-gray-100 overflow-hidden">
+
+                                @if ($wisata->gambar)
+
+                                    <img
+                                        src="{{ asset('storage/' . $wisata->gambar) }}"
+                                        alt="{{ $wisata->nama_wisata }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                                @else
+
+                                    <div class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
+
+                                        <svg class="w-9 h-9 text-gray-300 mb-1.5"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="1.5"
+                                                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+
+                                        <span class="text-xs font-medium">
+                                            Gambar belum tersedia
+                                        </span>
+
+                                    </div>
+
+                                @endif
+
+                            </div>
+
+                            <!-- Informasi Wisata -->
+                            <div class="p-5 flex flex-col">
+
+                                <!-- Kategori -->
+                                @if ($wisata->kategoris->isNotEmpty())
+
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+
+                                        @foreach ($wisata->kategoris as $kategori)
+
+                                            <span class="bg-teal-50 text-teal-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                                                {{ $kategori->nama_kategori }}
+                                            </span>
+
+                                        @endforeach
+
+                                    </div>
+
+                                @endif
+
+                                <!-- Nama Wisata -->
+                                <h3 class="text-base font-extrabold text-gray-900 group-hover:text-teal-700 transition-colors leading-snug mb-1.5">
+                                    {{ $wisata->nama_wisata }}
+                                </h3>
+
+                                <!-- Lokasi -->
+                                <p class="text-xs font-medium text-gray-500 mb-4">
+                                    {{ $wisata->lokasi ?? 'Lokasi belum tersedia' }}
+                                </p>
+
+                                <!-- Harga Tiket -->
+                                <div class="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between">
+
+                                    <span class="text-xs text-gray-400">
+                                        Harga Tiket
+                                    </span>
+
+                                    <span class="text-sm font-extrabold text-teal-700">
+
+                                        @if ((float) $wisata->harga_tiket <= 0)
+                                            Gratis
+                                        @else
+                                            Rp{{ number_format((float) $wisata->harga_tiket, 0, ',', '.') }}
+                                        @endif
+
+                                    </span>
+
+                                </div>
+
+                                <!-- Link Detail -->
+                                <p class="text-xs text-teal-700 font-semibold mt-4">
+                                    Lihat Detail Wisata
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                    @endforeach
+
+                </div>
+
+            @else
+
+                <div class="bg-gray-50 border border-gray-200/70 rounded-xl py-8 px-4 text-center">
+                    <p class="text-gray-500 text-sm">
+                        Tidak ada tempat wisata yang cocok dengan preferensi pada pencarian ini.
+                    </p>
+                </div>
+
+            @endif
+
+        </section>
+
+    @empty
+
+        <!-- Jika belum ada riwayat -->
+        <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm py-16 px-6 text-center max-w-xl mx-auto">
+
+            <div class="w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.5"
+                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-gray-900 mb-2">
+                Belum Ada Riwayat Rekomendasi
+            </h2>
+
+            <p class="text-sm text-gray-500 max-w-md mx-auto leading-relaxed mb-6">
+                Kamu belum pernah melakukan pencarian rekomendasi wisata.
+                Mulai tentukan preferensimu untuk menemukan destinasi terbaik.
+            </p>
+
+            <a href="{{ route('preferensi.create') }}"
+               class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold px-6 py-3 rounded-xl transition">
+
+                <span>Mulai Cari Rekomendasi</span>
+
+            </a>
+
         </div>
+
+    @endforelse
+
+</div>
 
     </main>
 

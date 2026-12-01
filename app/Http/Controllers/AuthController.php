@@ -107,4 +107,14 @@ class AuthController extends Controller
             'Kamu berhasil logout.'
         );
     }
+
+    public function riwayat()
+{
+    $histories = RiwayatRekomendasi::with('wisatas')
+        ->where('user_id', auth()->id())
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return view('rekomendasi.riwayat', compact('histories'));
+}
 }
